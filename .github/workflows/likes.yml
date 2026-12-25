@@ -1,0 +1,20 @@
+name: Likes
+
+on:
+  schedule:
+    - cron: "4-59/10 * * * *" # every 10 minutes; GitHub can be late
+  workflow_dispatch: # the "Run workflow" button
+
+permissions:
+  contents: write # only this repository
+
+concurrency:
+  group: likes
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash update.sh
